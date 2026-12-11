@@ -15,7 +15,9 @@ const authenticate = (
   res: Response,
   next: NextFunction,
 ) => {
-  const token = req.headers.authorization?.replace("Bearer ", "");
+  const authorization = req.headers.authorization;
+  const token =
+    authorization?.startsWith("Bearer ") ? authorization.slice(7) : undefined;
 
   if (!token) {
     throw createHttpError(401, "Authentication required");
