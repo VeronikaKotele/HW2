@@ -23,6 +23,13 @@ const authenticate = (
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET!);
+    if (
+      typeof decoded !== "object" ||
+      decoded === null ||
+      decoded.tokenType !== "access"
+    ) {
+      throw createHttpError(401, "Invalid or expired token");
+    }
     req.user = decoded as jwt.JwtPayload;
     next();
   } catch (error) {
