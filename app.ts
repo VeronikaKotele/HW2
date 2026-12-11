@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import swaggerUi from "swagger-ui-express";
@@ -41,7 +42,20 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   }
 
   if (err.code === "P2002") {
-    return res.status(409).json({ error: "Unique constraint violation" });
+    const target = err.meta?.target;
+
+    if (
+      Array.isArray(target) &&
+      (target.includes("username") || target.includes("email"))
+    ) {
+      return res.status(409).json({
+        error: "Username or email already taken",
+      });
+    }
+
+    return res.status(409).json({
+      error: "Unique constraint violation",
+    });
   }
 
   if (err.code === "P2003") {
