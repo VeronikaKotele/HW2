@@ -21,9 +21,10 @@ export function generateOpenApiDocument() {
   return generator.generateDocument({
     openapi: "3.0.0",
     info: {
-      title: "Your API",
+      title: "Дошка оголошень OLX",
       version: "1.0.0",
-      description: "REST API for your project",
+      description:
+        "Дошка оголошень OLXREST API для дошки оголошень з JWT-автентифікацією, авторизацією та контролем доступу. Реалізовано в рамках курсового завдання магістратури.",
     },
     servers: [{ url: "http://localhost:3000" }],
   });
