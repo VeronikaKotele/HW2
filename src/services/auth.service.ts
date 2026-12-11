@@ -39,3 +39,30 @@ export const createTokenPair = (userId: number): TokenPair => {
     ),
   };
 };
+
+export const verifyToken = (
+  token: string,
+  expectedType: TokenType,
+): AuthTokenPayload => {
+  let decoded: string | JwtPayload;
+
+  try {
+    decoded = jwt.verify(token, getJwtSecret());
+  } catch (error) {
+    if (error instanceof jwt.JsonWebTokenError) {
+      throw createHttpError(401, "Invalid or expired token");
+    }
+    throw error;
+  }
+
+  if (
+    typeof decoded !== "object" ||
+    decoded === null ||
+    typeof decoded.sub !== "string" ||
+    decoded.tokenType !== expectedType
+  ) {
+    throw createHttpError(401, "Invalid or expired token");
+  }
+
+  return decoded as AuthTokenPayload;
+};
